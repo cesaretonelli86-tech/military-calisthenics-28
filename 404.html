@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Military Calisthenics 28</title>
+<script>
+// Turns QR addresses such as /day/5 or /ex/12 into the app's own pages (#day-5, #ex-12).
+(function () {
+  var p = location.pathname, m = p.match(/^(.*?)\/(day|ex)\/(\d+)\/?$/), base, hash = "today";
+  if (m) { base = m[1]; hash = m[2] + "-" + m[3]; }
+  else {
+    var k = p.match(/^(.*?)\/(start|timer|warm-up|cool-down|next|food|review|privacy|terms|phase-2)\/?$/);
+    if (k) { base = k[1]; hash = ({ "warm-up": "warm-up", "cool-down": "cool-down", "food": "food", "privacy": "privacy", "terms": "terms", "phase-2": "phase-2" })[k[2]] || "today"; }
+    else { base = p.replace(/\/[^\/]*$/, ""); }
+  }
+  location.replace(base + "/#" + hash);
+})();
+</script></head><body>Opening…</body></html>
